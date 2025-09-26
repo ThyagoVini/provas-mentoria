@@ -1,0 +1,39 @@
+import java.util.Scanner;
+
+public class Data {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        double[] notas = new double[8];
+        double[] bimestre = new double[4];
+        double[] semestre = new double[2];
+        double notaFinal;
+        
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Digite a nota " + (i + 1) + ": ");
+            notas[i] = teclado.nextDouble();
+        }
+    
+        bimestre[0] = (notas[0] + notas[1]) / 2;
+        bimestre[1] = (notas[2] + notas[3]) / 2;
+        bimestre[2] = (notas[4] + notas[5]) / 2;
+        bimestre[3] = (notas[6] + notas[7]) / 2;
+
+        semestre[0] = (bimestre[0] + bimestre[1]) / 2;
+        semestre[1] = (bimestre[2] + bimestre[3]) / 2;
+    
+        notaFinal = (semestre[0] + semestre[1]) / 2;
+    
+        System.out.println("\nMédias Bimestrais:");
+        for (int i = 0; i < 4; i++) {
+            System.out.println("Bimestre " + (i + 1) + ": " + bimestre[i]);
+        }
+
+        System.out.println("\nMédias Semestrais:");
+        for (int i = 0; i < 2; i++) {
+            System.out.println("Semestre " + (i + 1) + ": " + semestre[i]);
+        }
+
+        System.out.println("\nMédia Final: " + notaFinal);
+
+    }
+}
